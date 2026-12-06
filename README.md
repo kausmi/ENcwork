@@ -220,4 +220,6 @@ sh exe/build-exe-local.sh otto # 只编一个
 
 ## 关于
 
-hello!Brand New World!
+Brand New World!
+将双手捧满幸福
+献给你
