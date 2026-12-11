@@ -2,7 +2,7 @@
 
 教室大屏上用的作业板。
 
-> 当前版本 **1.90** · [下载](https://github.com/kausmi/ENcwork/releases/latest)
+> 当前版本 **1.80** · [下载](https://github.com/kausmi/ENcwork/releases/latest)
 
 ## 下载哪个
 
@@ -10,37 +10,16 @@
 
 | | 完整版 OTTO | 精简版 legacy |
 |---|---|---|
-| 文件 | `ENcwork-otto-1.90.html` | `ENcwork-legacy-1.90.html` |
-| 大小 | 3.9 MB | 3.6 MB |
-| 主题 | 23 套 | 23 套 |
-| 系统要求 | Win7 / Win8 / Win10 及以上 | Win7 / Win8 / Win10 及以上 |
+| 文件 | `ENcwork-otto-1.80.html` | `ENcwork-legacy-1.80.html` |
+| 大小 | 5.1 MB | 4.7 MB |
+| 主题 | 25 套 | 5 套 Material |
+| 系统要求 | Win10 及以上 | Win7 / Win8 也能跑 |
 | Live2D | 有 | 没有 |
-| 主题包 / 随机主题 | 有 | 没有 |
 | 动效特效 | 完整 | 降级适配老内核 |
 
 拿不准先下精简版。能跑、看着顺眼，再换完整版，数据能直接搬。
 
-1.90 起两版都内置了同一套兼容层，老电脑装完整版也能正常显示，不再有「Win7 只能用精简版」的限制。
-
-### 安装包分两种
-
-每个版本都出两个安装包，程序完全一样，只差带不带运行环境：
-
-| | `-lite` | `-full` |
-|---|---|---|
-| 大小 | 约 7 MB | 约 160 MB |
-| WebView2 运行时 | 不含 | 内嵌 |
-| VC 运行库 | 不含 | 内嵌 |
-| 装完就能用 | Win10/11 | 任何系统 |
-
-**Win7 / Win8 直接拿 `-full`**，双击装完就能开。选 `-lite` 要自己补两样：
-
-1. **WebView2 运行时** —— 只能装 **109 版**（微软 110 版起不支持 Win7）
-2. **VC 运行库** —— 只能装 **VS2019 的 14.29**（VS2022 的 14.40+ 在 Win7 上报「此处理器类型不支持」）
-
-两样都在 [运行时组件](https://github.com/kausmi/ENcwork/releases/tag/ENC-Runtime) 页面，按系统位数选。
-
-装完是个原生窗口，不用你另外装浏览器，也不容易被杀软当可疑文件删掉。
+1.80 起两个版本都出了 EXE 安装包。装完是个原生窗口，不用你另外装浏览器，也不容易被杀软当可疑文件删掉。
 
 拼音、PDF 导出解析、截图渲染这些库都塞进 HTML 里了，断网照常用。只有 Google Fonts 的字体走网络，连不上就退系统字体，功能不受影响。
 
@@ -48,7 +27,7 @@
 
 以前发的是 `ENC-*-vbs.zip`，解压双击 `启动.vbs`，拿 Edge 或 Chrome 的应用窗口模式打开，看着像个正经软件。
 
-1.80 起不再提供，也不再维护和适配。1.90 起相关代码已从主文件移除。
+1.80 起不再提供，也不再维护和适配。
 
 `.vbs` 在杀软眼里天生可疑。它就是个能随便调 `WScript.Shell` 跑命令的脚本格式，写得多干净都躲不过启发式规则。用户下下来被杀软删掉、被系统拦掉，反馈里一多半是这事。EXE 版把这个问题解决了，也就没必要再留一条维护成本更高、体验更差的路。
 
@@ -80,49 +59,6 @@ Live2D 背景只有完整版有。把自己的模型放上去当背景，多模�
 
 还有些零碎的：通知公告、远端公告推送、本地快照（留 10 份可回滚）、数据体检、导出 JSON / MD / PDF / 纯文本、自动备份、截图、实时运行日志、检查更新。
 
-## 1.90 改了什么
-
-**截图和备份收进一个文件夹**
-
-以前截图一个地方、备份另一个地方，时间久了找不到。现在统一收进所选文件夹下的 `ENC` 里：
-
-```
-ENC/
-  截图/
-  备份/
-```
-
-第一次选文件夹时自动建好。换目录会把原来的内容搬过去，不会「换个位置以前的文件就找不到了」。
-
-**老电脑能正常显示了**
-
-新浏览器支持很多花哨的 CSS 写法（半透明混色、毛玻璃、复杂嵌套选择器），老版本不支持。硬要用，结果就是——卡片没有底色、快捷栏只剩几个光秃秃的图标、设置里的开关滑块看不见。
-
-1.90 起程序会自己检测：支持就上完整效果，不支持就换成朴素实现。同一份文件，新电脑老电脑都能跑。
-
-**设置界面顺手多了**
-
-- 常用的排前面（主题、背景、备份这些），不用翻
-- 展开后的间距固定了，不再忽大忽小
-- 标题栏加了个 ⟳ 按钮，界面乱掉时点一下重载，不用整页刷新
-- 快捷栏加了个「刷新页面」按钮
-- 点「重置」会先问一句，防手滑
-
-**修了一堆 bug**
-
-- 更新一直卡在「下载中」—— 参数传错了，请求直接失败，按钮还不恢复
-- 热更新永远说「已是最新」—— 三处字段名对不上
-- 收藏星标全没了 —— 三个问题叠在一起
-- 「AI 助手」的副标题写着「备份、恢复与清理」—— 匹配规则被「数据分析」里的「数据」抢走了
-- 搜「提示框」搜不到 —— 搜索索引漏了面板名
-- 备份列表是空的 —— 改了存放位置，扫描还只看老地方
-- 自定义背景图上下透明 —— 补边层被压在最底下，几百行代码白写
-- 复古手账主题看不清字 —— 底色改浅了，文字还是深色主题那套
-
-**精简版改成自动生成**
-
-以前两版是两份手工维护的 HTML，每次改功能要同步两遍，实测漏同步十几次。现在 `ENcwork-otto.html` 是唯一源文件，legacy 由脚本裁剪生成，所有修复只改一处。
-
 ## 更新
 
 设置 → 数据管理 → 检查更新。快捷栏和关于页也有入口。
@@ -141,25 +77,14 @@ ENC/
 
 EXE 要 **WebView2 运行时**。Win10 / Win11 通常自带或能自动装。Win7 装不了 109 以外的版本，那是微软最后一个支持 Win7 的，装新的上去会报 `no entry point` 起不来。
 
-**最省事的是下 `-full` 安装包**，它把 WebView2 和 VC 都内嵌了，双击装完就能开。
+安装包会自己处理：检测到 Win7 缺 WebView2，按系统位数挑对包、当场下载、静默装好，你等着就行。
 
-用 `-lite` 包的话，安装器检测到缺 WebView2 会弹窗告诉你，并给出下载链接 —— 不会自动下载（自动下载 + 静默执行是杀软判「下载器」的典型特征，为这个砍掉的）。
-
-手动装的话，两个文件都在这里：
+下载失败（没网、走代理、被安全软件拦）才会弹窗问要不要手动装：
 
 | 系统 | 地址 | 大小 |
 |---|---|---|
-| 64 位 Win7 | [WebView2_109_x64.exe](https://github.com/kausmi/ENcwork/releases/download/ENC-Runtime/WebView2_109_x64.exe) | 143.6 MB |
-| 32 位 Win7 | [WebView2_109_x86.exe](https://github.com/kausmi/ENcwork/releases/download/ENC-Runtime/WebView2_109_x86.exe) | 132.0 MB |
-
-VC 运行库同理，同一个页面：
-
-| 系统 | 文件 | 大小 |
-|---|---|---|
-| 64 位 | [VC_redist_2019_x64.exe](https://github.com/kausmi/ENcwork/releases/download/ENC-Runtime/VC_redist_2019_x64.exe) | 24.2 MB |
-| 32 位 | [VC_redist_2019_x86.exe](https://github.com/kausmi/ENcwork/releases/download/ENC-Runtime/VC_redist_2019_x86.exe) | 13.2 MB |
-
-**VC 必须是 2019 的 14.29**。VS2022 的 14.40+ 在 Win7 上会直接报「此处理器类型不支持该安装程序包」。
+| 64 位 Win7 | [WebView2-109-x64.exe](https://github.com/kausmi/ENcwork/releases/download/ENC-Runtime/WebView2-109-x64.exe) | 143.6 MB |
+| 32 位 Win7 | [更新目录搜索页](https://catalog.update.microsoft.com/Search.aspx?q=WebView2%20109.0.1518.140%20x86) 选 x86 那条 | 132.0 MB |
 
 微软更新目录的直链长期有效，TLS 1.0 也能拉，老机器用这两条更稳：
 
@@ -173,20 +98,14 @@ x86: https://catalog.s.download.windowsupdate.com/c/msdownload/update/software/u
 手动装就双击，或者：
 
 ```bat
-WebView2_109_x64.exe /silent /install
+WebView2-109-x64.exe /silent /install
 ```
 
 32 位系统把文件名换成 x86 那份。
 
 这包的真身是「Microsoft Edge Update Setup」（FileVersion 1.3.177.11），带 WebView2 的强制安装逻辑，不是浏览器本体。装它不会动你机器上的 Edge。
 
-已经是 Win10 1803 以上的别装这个，装最新版 WebView2 就行。109 是给 Win7/8 用的降级方案。
-
-**装完还是白屏？**
-
-八成还是 WebView2 没装上。打开「设置 → 其他 → 系统信息与诊断」，能看到当前 WebView2 版本号，显示「未检测到」就是没装成功。
-
-还有一种可能：右键图标 → 属性 → 兼容性，看看是不是勾了「以兼容模式运行」。IE 模式渲染不了这个程序，取消勾选就好。
+已经是 Win10 1803 以上的别装这个，装最新版 WebView2 就行，装 109 反而限制新特性。
 
 ## 一些常被问到的
 
@@ -196,7 +115,7 @@ WebView2_109_x64.exe /silent /install
 
 能离线吗？能，依赖库全内联，只有字体走 Google Fonts。
 
-截图去哪了？设置 → 数据管理 → 截图保存与清理。1.90 起统一收进所选文件夹下的 `ENC/截图/` 里，备份在 `ENC/备份/`。第一次选文件夹时自动建好，换目录会把原来的内容迁过去。
+截图去哪了？设置 → 数据管理 → 截图保存与清理。开了「自动整理」会归到所选文件夹下的 `ENcwork-截图` 子目录。
 
 找不到设置项？设置页顶部有搜索框，中文、全拼（`shezhi`）、首字母（`kjl`）、别名（`fps` 找性能）都行。输入即出结果，↑↓ 选、Enter 直达，开关类能直接在结果行里点。
 
@@ -231,37 +150,21 @@ WebView2_109_x64.exe /silent /install
 ### 发版前自检
 
 ```bash
-node tools/preflight.js   # 结构 + 功能对齐
-node tools/review.js      # 完整静态审查，101 项
+node tools/preflight.js
 ```
 
-`preflight.js` 跑四项：
+一条命令跑完四项：
 
 | 脚本 | 查什么 |
 |---|---|
 | `tools/audit-structure.js` | JS 语法、script 配对、空 style 块、重复 ID、未闭合属性 |
-| `tools/check-parity.js` | 两版功能对齐，逐项比对 |
+| `tools/check-parity.js` | 两版功能对齐，16 项逐项比对 |
 | `tools/check-css-conflict.js` | 同一选择器被多个 `!important` 设 `display` 时报警 |
 | `tools/check-vbs.js` | vbs 存档文件校验（CRLF、无 BOM、续行符完整） |
 
 搞这些是有来由的。`check-parity` 是因为 legacy 曾经缺了更新弹窗和截图面板，靠人肉才翻出来；`check-css-conflict` 第一次跑就抓到真冲突（legacy 的 `fx-card` grid/block 打架）。
 
 单独跑也行，`check-vbs.js` 要带路径。
-
-### legacy 是自动生成的
-
-1.90 起 **`dist/ENcwork-otto.html` 是唯一源文件**，legacy 由脚本裁剪：
-
-```bash
-node tools/build-legacy.js     # 只生成 legacy
-bash tools/sync-build.sh       # 生成 + 同步 exe/web + 结构检查（推荐）
-```
-
-裁剪规则在 `tools/build-legacy.js` 顶部：按 id 前缀删掉 Live2D、主题包、随机主题、学期归档等完整版独占块。
-
-有个**内容保护**机制要注意：块内如果出现 `window.ENC_UPDATE`、`window.takeScreenshot`、`function saveData` 这类关键全局，即使 id 前缀命中也不删。这是踩出来的 —— 有个 `<script id="enc-l2d-log-code">` 有 103KB，里面混了整套更新系统，只按 id 删会把更新功能一起干掉。
-
-改功能时**只改 otto**，然后跑 `sync-build.sh`。不要再手工编辑 legacy。
 
 ### 打包 EXE
 
@@ -275,21 +178,7 @@ sh exe/build-exe-local.sh      # 两版全编 + 打包 + 签名 + 生成 latest.
 sh exe/build-exe-local.sh otto # 只编一个
 ```
 
-产物在 `exe/dist/`。
-
-**本机只能出 `-lite` 包**。`-full` 要内嵌 130MB+ 的 WebView2，`makensis` 需要把它整个映射成可写内存，而 Android 只允许只读 mmap —— 会直接报 `error creating mmap`。脚本里做了容错：失败就跳过，继续构建 lite，full 交给 CI。
-
-要出 full 包，先准备好四个文件再传环境变量：
-
-```bash
-export VCX64=vc2019_x64.exe   # 必须 VS2019 的 14.29
-export VCX86=vc2019_x86.exe
-export WV2X64=WebView2_109_x64.exe   # 必须 109 版
-export WV2X86=WebView2_109_x86.exe
-sh exe/build-exe-local.sh
-```
-
-这条路要绕三个坑，`setup-toolchain.sh` 顶部逐条写了原因：
+产物在 `exe/dist/`。这条路要绕三个坑，`setup-toolchain.sh` 顶部逐条写了原因：
 
 1. Termux 的 `rust` 包只带 android / wasm 的 std，缺 `x86_64-pc-windows-gnu`
 2. Termux 的 rustc 是源码包自编译的，版本身份串多一句 `(built from a source tarball)`，跟官方 std 的版本哈希永远对不上，必须用 `-Z build-std` 拿 rust-src 自己编 std
@@ -298,8 +187,6 @@ sh exe/build-exe-local.sh
 **二、GitHub Actions**（干净环境）
 
 `.github/workflows/build-exe.yml`：推 `ENC-V*` tag 自动构建两版并上传到该 Release；也能在 Actions 页面手动触发。
-
-里面有个单独的 `build-full` job 专门出 full 包 —— 它下载 VC 和 WebView2，用 makensis 内嵌打包。
 
 **三、在 Windows 上编**
 
@@ -315,12 +202,10 @@ sh exe/build-exe-local.sh
 | `exe/inject_edition.py` | 往打包用的 index.html 注入 `application-edition` |
 | `exe/patch_conf.py` | 按版别改 identifier / productName / 更新端点 |
 | `exe/patch_bundle_type.py` | 把 `__TAURI_BUNDLE_TYPE_VAR_UNK` 改成 `_NSS` |
-| `exe/installer.nsi` | NSIS 脚本（中文界面、lite/full 双包、快捷方式） |
+| `exe/installer.nsi` | NSIS 脚本（中文界面、WebView2 按需下载、快捷方式） |
 | `exe/sign_release.py` | 签 `.sig` 并生成 `latest-<edition>.json` |
 | `exe/setup-toolchain.sh` | 本机一次性准备 |
 | `exe/build-exe-local.sh` | 本机一键构建 |
-| `tools/build-legacy.js` | 从 otto 自动裁剪出 legacy |
-| `tools/sync-build.sh` | 一键：生成 legacy → 同步 exe/web → 结构检查 |
 
 两个坑：
 
@@ -335,6 +220,6 @@ sh exe/build-exe-local.sh
 
 ## 关于
 
-Brand New World!<br>
-将双手捧满幸福<br>
+Brand New World!
+将双手捧满幸福
 献给你
